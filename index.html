@@ -85,8 +85,7 @@ let opened = [];
 try { opened = JSON.parse(localStorage.getItem(openedKey) || '[]'); } catch(e) { opened = []; }
 const today = new Date();
 const isThisDecember = today.getFullYear() === 2026 && today.getMonth() === 11;
-const preview = new URLSearchParams(window.location.search).has('preview');
-const maxDay = preview ? 24 : (isThisDecember ? today.getDate() : (today.getFullYear() > 2026 ? 24 : 0));
+const maxDay = (today.getFullYear() === 2026 && today.getMonth() === 11) ? Math.min(today.getDate(), 24) : 0;
 function render() {
  grid.innerHTML = '';
  doors.forEach((door,i) => {
